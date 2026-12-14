@@ -56,11 +56,16 @@ import {
       }),
   
       defineArrayMember({
+        type: 'table',
+      }),
+      
+      defineArrayMember({
         type: "image",
   
         options: {
           hotspot: true,
         },
+        
   
         fields: [
           defineField({

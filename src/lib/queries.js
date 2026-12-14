@@ -15,6 +15,12 @@ export const articlesQuery = `
         ...,
         _type == "image" => {
           "url": asset->url
+        },
+        _type == "table" => {
+          rows[] {
+            ...,
+            cells
+          }
         }
       }
   }
@@ -48,6 +54,12 @@ export const articleBySlugQuery = `
         ...,
         _type == "image" => {
           "url": asset->url
+        },
+        _type == "table" => {
+          rows[] {
+            ...,
+            cells
+          }
         }
       }
   }

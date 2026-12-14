@@ -22,6 +22,50 @@ const components = {
             </figure>
           );
         },
+
+        table: ({ value }) => {
+          const rows = value?.rows ?? [];
+        
+          if (!rows.length) return null;
+        
+          return (
+            <div className="my-8 overflow-x-auto rounded-lg border border-[#d5dbd2]">
+              <table className="w-full border-collapse text-sm md:text-base text-left">
+                <thead className="bg-[#294538] text-white">
+                  <tr>
+                    {rows[0].cells.map((cell, index) => (
+                      <th
+                        key={index}
+                        scope="col"
+                        className="px-5 py-4 font-semibold"
+                      >
+                        {cell}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+        
+                <tbody>
+                  {rows.slice(1).map((row, rowIndex) => (
+                    <tr
+                      key={row._key || rowIndex}
+                      className="border-b border-[#d5dbd2] last:border-0 even:bg-[#e7e9dc]/50 hover:bg-[#e7e9dc]"
+                    >
+                      {row.cells.map((cell, cellIndex) => (
+                        <td
+                          key={cellIndex}
+                          className="px-5 py-4 text-[#59665e]"
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        },
       },
 
 
